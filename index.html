@@ -390,6 +390,23 @@
       background-color: #ffffff !important;
       color: #e11d48 !important;
     }
+    /* 도의원 이메일 민원 카드 다크모드 대응 */
+    html.dark-mode .council-email-box {
+      background-color: #0f172a !important;
+      border-color: #38bdf8 !important;
+    }
+    html.dark-mode .council-email-banner {
+      background-color: rgba(12, 74, 110, 0.36) !important;
+      border-color: #0284c7 !important;
+    }
+    html.dark-mode .council-email-btn {
+      background-color: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+    }
+    html.dark-mode .council-email-btn:hover {
+      background-color: #0369a1 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-100 selection:bg-rose-600 selection:text-white">
@@ -761,6 +778,37 @@
       <!-- VIEW 3: 1분 민원작성 (현재 화면 구성에 맞춘 2단계 안내 & 10개 기본 전체선택) -->
       <!-- ========================================== -->
       <section id="panel-petition" class="tab-panel hidden animate-view space-y-3">
+
+        <!-- 민원 안내: 2가지 민원 동참 안내 -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-300 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-sm sm:text-base font-black">
+              <span>📣 2가지 민원에 모두 동참해 주세요!</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-1 gap-2 fluid-body">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-lg bg-rose-600 text-white font-black text-xs sm:text-sm shrink-0 mt-0.5">①</span>
+              <div class="text-slate-900 font-bold leading-snug text-sm sm:text-base">
+                <strong>국토교통부 · 국가철도공단 공식 민원</strong><br />
+                <span class="text-slate-700 font-semibold">바로 아래에서 복사 후 민원마당·전자민원창구 접수</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 flex items-center justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                <span class="px-2 py-0.5 rounded-lg bg-sky-700 text-white font-black text-xs sm:text-sm shrink-0 mt-0.5">②</span>
+                <div class="text-slate-900 font-bold leading-snug text-sm sm:text-base">
+                  <strong>경기도의회 건설교통위 · 의왕·안양·성남 도의원 이메일 민원</strong><br />
+                  <span class="text-slate-700 font-semibold">아래 국토부 민원 다음에 메일 일괄 발송 가능</span>
+                </div>
+              </div>
+              <button type="button" id="jumpToCouncilEmailBtn" class="shrink-0 px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs sm:text-sm font-black transition whitespace-nowrap">
+                바로가기 ↓
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 shadow-sm space-y-4">
 
           <!-- 상단 간편한 2단계 민원 접수 방법 -->
@@ -993,6 +1041,72 @@
                 </ol>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- 경기도의회 건설교통위 · 의왕·안양·성남 도의원 이메일 민원 일괄 발송 -->
+        <div id="councilEmailSection" class="council-email-box bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-sky-500 shadow-md space-y-3.5">
+          <div class="council-email-banner bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-700 text-white text-xs sm:text-sm font-black shadow-sm">
+                <span>✉️ 이메일 민원 일괄 발송</span>
+              </span>
+            </div>
+            <h2 class="fluid-subtitle font-black text-slate-900">
+              경기도의회 건설교통위 · 의왕·안양·성남 도의원에게 메일 보내기
+            </h2>
+          </div>
+
+          <!-- 제목 입력 및 변경/복사 -->
+          <div>
+            <div class="flex items-center justify-between gap-1.5 mb-1 flex-nowrap">
+              <label for="councilEmailTitleInput" class="fluid-body font-black text-slate-900 whitespace-nowrap shrink-0">이메일 제목</label>
+              <div class="flex items-center gap-1 shrink-0 flex-nowrap">
+                <button type="button" id="regenerateCouncilTitleBtn" class="text-xs font-extrabold text-slate-800 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg border border-slate-300 transition whitespace-nowrap">
+                  🔄 다른 문구로 변경
+                </button>
+                <button type="button" id="copyCouncilTitleBtn" class="text-xs font-extrabold text-sky-800 bg-sky-50/70 hover:bg-sky-100 px-2 py-1 rounded-lg border border-sky-200 transition whitespace-nowrap">
+                  제목 복사
+                </button>
+              </div>
+            </div>
+            <input id="councilEmailTitleInput" type="text" class="w-full rounded-xl border-2 border-slate-300 bg-white px-3 py-2.5 fluid-body font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+
+          <!-- 본문 입력 및 랜덤 변경/복사 -->
+          <div>
+            <div class="flex items-center justify-between gap-1.5 mb-1 flex-nowrap">
+              <label for="councilEmailBodyInput" class="text-sm sm:text-base font-black text-slate-900 whitespace-nowrap min-w-0 truncate">
+                이메일 본문 (<span id="councilEmailCharCount">0</span>자)
+              </label>
+              <div class="flex items-center gap-1 shrink-0 flex-nowrap">
+                <button type="button" id="regenerateCouncilBodyBtn" class="text-xs font-extrabold text-slate-800 bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg border border-slate-300 transition whitespace-nowrap">
+                  🔄 다른 문구로 변경
+                </button>
+                <button type="button" id="copyCouncilBodyBtn" class="text-xs font-extrabold text-sky-800 bg-sky-50/70 hover:bg-sky-100 px-2 py-1 rounded-lg border border-sky-200 transition whitespace-nowrap">
+                  본문 복사
+                </button>
+              </div>
+            </div>
+            <textarea id="councilEmailBodyInput" rows="12" class="w-full rounded-xl border-2 border-slate-300 bg-white p-3 fluid-body text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+
+          <!-- 핵심 CTA: 메일 앱 바로 실행(자동입력) + 동시 복사 -->
+          <div class="space-y-2">
+            <button type="button" id="sendCouncilEmailBtn" class="council-email-btn fluid-cta-lg w-full py-4 px-4 rounded-2xl bg-sky-700 hover:bg-sky-600 active:bg-sky-800 text-white font-black shadow-lg flex items-center justify-center gap-2 transition border-2 border-sky-800">
+              <span>✉️이메일 발송</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="copyCouncilRecipientsBtn" class="fluid-btn py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold border border-slate-300 transition text-center">
+                📋 수신인 31명 복사
+              </button>
+              <button type="button" id="copyCouncilAllBtn" class="fluid-btn py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold border border-slate-300 transition text-center">
+                📋 제목+본문 동시복사
+              </button>
+            </div>
+            <p class="text-xs text-slate-600 font-semibold leading-snug">
+              💡 메일 앱이 자동으로 열리지 않거나 웹메일(네이버·다음·지메일 웹)을 쓰실 경우, 이미 클립보드에 복사된 내용을 바로 붙여넣기 하시면 됩니다.
+            </p>
           </div>
         </div>
       </section>
@@ -1723,7 +1837,7 @@
         clearTimeout(btn._copyFeedbackTimer);
       }
       btn.innerHTML = '<span>✅ 복사되었습니다</span>';
-      if (btn.id === 'copyTitleBtn' || btn.id === 'copyBodyBtn') {
+      if (btn.id === 'copyTitleBtn' || btn.id === 'copyBodyBtn' || btn.id === 'copyCouncilTitleBtn' || btn.id === 'copyCouncilBodyBtn') {
         btn.className = 'text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-300 transition';
       } else {
         btn.className = btn.dataset.originalClass
@@ -2757,12 +2871,325 @@
     // ====================================================
     // 6. 이벤트 연결 및 초기화
     // ====================================================
+    // ====================================================
+    // 5-1. 경기도의회 건설교통위 · 의왕·안양·성남 도의원 이메일 민원 (5종 변형 + 순서 랜덤 + mailto 자동입력 + 동시복사)
+    // ====================================================
+    const COUNCIL_EMAIL_RECIPIENTS = [
+      'njs4058@hanmail.net', 'kssm65@daum.net', 'jyminlove96@daum.net', 'dohuidream@gmail.com',
+      'junmomail@naver.com', 'anyang_citizen@naver.com', 'lyd0916@naver.com', 'chul7767@naver.com',
+      'jangt776@gmail.com', 'msho@naver.com', 'ypower2000@naver.com', 'jwj3451@naver.com',
+      'life7577@naver.com', 'bshwanim@hanmail.net', 'na0723@hanmail.net', 'cjdan@hanmail.net',
+      'gcs3878@naver.com', 'chulhwani@naver.com', 'yoon5494@naver.com', 'siminpaju@naver.com',
+      'mmm-3m@daum.net', 'kim793j@naver.com', 'versailles_ryon@hanmail.net', 'jayoun961@empas.com',
+      'sj1888@hanmail.net', 'y93917361@hanmail.net', 'lucky6301@naver.com', 'cmc2004@hanmail.net',
+      'chmk0215@hanmail.net', 'csy7655@naver.com', 'insfood@naver.com'
+    ];
+
+    const COUNCIL_EMAIL_TITLE_PREFIXES = [
+      '[월판선 개통 지연 저지]',
+      '[경기도민 민원]',
+      '[경기도의회 건의]',
+      '[긴급 민원]',
+      '[월곶~판교선 정상 개통 촉구]',
+      '[판교동역 신설 반대]'
+    ];
+
+    const COUNCIL_EMAIL_TITLES = [
+      '판교동역 추가 신설 반대 및 월판선 정상 개통을 위한 도의회 대응 촉구',
+      '월판선 전 구간 개통 지연·운행 간섭 부르는 판교동역 추가 신설 반대 요청',
+      '명분 상실·지역 형평성 훼손하는 월판선 판교동역 신설 저지 촉구',
+      '의왕·안양·성남 등 월판선 연선 도민 연쇄 피해 막아 주십시오 (판교동역 반대)',
+      '국토부 건의 판교동역 추가 신설 반대 및 경기도의회 협조 요청',
+      '기착공 월판선 개통 지연과 안전성 우려 초래하는 판교동역 신설 반대',
+      '급행·KTX-이음 운행 간섭 및 도민 시간 손실 유발하는 판교동역 반대 민원',
+      '경기남부광역철도 반영으로 명분 상실한 판교동역 중복투자 저지 요청',
+      '월곶~판교선 2029년 말 정상 개통 수호를 위한 판교동역 신설 반대 건의',
+      '특정 지역 추가역 요구로 인한 월판선 연선 도민 피해 방지 및 도의회 대응 촉구'
+    ];
+
+    const COUNCIL_EMAIL_INTROS = [
+      '안녕하십니까. 경기도의회 건설교통위원회 및 의왕·안양·성남 지역구 도의원님께 간곡히 민원을 드립니다. 지난 12월 8일 가칭 판교동역 신설 요구 서류가 국토교통부에 제출되었다는 소식에, 월곶~판교선 개통 지연과 경기도민 전체의 피해를 막아주시기를 요청드립니다.',
+      '존경하는 경기도의회 도의원님께 호소드립니다. 지난 12월 8일 성남시가 월판선 판교동역 추가 신설을 국토부에 공식 제출함에 따라, 수년째 개통만 기다려 온 경기도민의 교통권이 심각하게 위협받고 있습니다. 도의회 차원의 단호한 대응을 요청드립니다.',
+      '안녕하십니까. 월곶~판교 복선전철의 2029년 말 정상 개통을 염원하는 경기도민입니다. 12월 8일 국토부에 제출된 판교동역 추가 신설 요구는 월판선 전체 공정과 도민 편익을 심각하게 훼손하므로 아래 사유로 반대 민원을 올립니다.',
+      '경기도민의 교통 복지를 위해 애쓰시는 도의원님께 긴급히 건의드립니다. 이미 본공사가 한창인 월판선에 12월 8일 자로 판교동역 추가 신설 서류가 국토부에 제출되었습니다. 무리한 추가역으로 인한 개통 지연을 반드시 막아주시기 바랍니다.',
+      '안녕하십니까. 경기도의회 건설교통위와 의왕·안양·성남 도의원님께 월판선 판교동역 신설 반대 의견을 전달합니다. 12월 8일 국토부 제출로 현실화된 추가역 추진이 월판선 전체 이용객과 경기도민에게 막대한 피해를 초래할 우려가 커 시급히 요청드립니다.'
+    ];
+
+    const COUNCIL_EMAIL_SECTIONS = [
+      {
+        id: 'delay_safety',
+        titles: [
+          '개통 지연 및 안전성 우려',
+          '기착공 구간 개통 지연과 시공·피난 안전성 위협',
+          '월판선 장기 표류 및 부실 설계 안전 문제',
+          '2029년 말 개통 차질 및 지하역 안전성 결함',
+          '본공사 지연 리스크와 시민 안전 희생'
+        ],
+        bodies: [
+          '이미 본공사가 진행 중인 제10공구에 추가역을 끼워 넣으면 설계변경·지반 재조사·영향평가 재협의로 2029년 말 개통이 2030년 이후로 장기 지연됩니다. 또한 비용 축소를 위해 대심도 지하역 출입구를 승강기 1개로 줄이고 주거지 인접 대단면 굴착·영업선 인접 후시공을 감행하면 지반 침하와 비상 피난 안전성까지 심각하게 위협받습니다.',
+          '당초 2025년 목표였던 월판선은 이미 2029년 말로 지연된 상태입니다. 지금 제10공구 설계를 뒤엎으면 추가 지연이 불가피하며, 정상 출입구 대신 승강기 1개만 두는 기형적 설계와 터널 인접 대단면 굴착은 화재·정전 시 대피 안전과 지반 안전을 정면으로 훼손합니다.',
+          '2024년 6월 이미 착공한 제10공구에 정거장을 추가하면 공정 지연과 막대한 매몰비용이 발생합니다. 개통 지연을 피하려 열차 운행 중 후시공을 택해도 안전사고 위험이 폭증하며, 승강기 1개짜리 축소 설계는 철도 안전기준에 현저히 미달합니다.',
+          '전 공구 본공사가 진행 중인 시점에 추가역 검증과 설계변경을 강행하면 월판선 개통이 기약 없이 밀립니다. 게다가 B/C 수치를 맞추려 외부 출입구를 승강기 1개로 축소한 부실 설계와 대단면 굴착은 도민의 생명과 안전을 담보로 한 위험한 추진입니다.',
+          '현시점의 판교동역 추가는 제10공구 설계변경과 인허가 재협의를 유발해 2029년 말 개통 약속을 무너뜨립니다. 출입구 축소(승강기 1개)에 따른 재난 대피 취약성과 주거지 인접 굴착의 지반 안전성 우려 역시 결코 간과할 수 없습니다.'
+        ]
+      },
+      {
+        id: 'domino_damage',
+        titles: [
+          '월판선 전체 이용객의 도민 연쇄 피해',
+          '의왕·안양·성남 등 연선 도민 전체의 연쇄 피해',
+          '특정 지역 요구로 인한 경기도민 다수의 피해 전가',
+          '수도권 서남부·경기도 연선 이용객의 개통 지연·시간 손실',
+          '월판선 전 구간 도민 교통권 침해'
+        ],
+        bodies: [
+          '월판선은 의왕·안양·성남을 비롯해 시흥·광명 등 수십만 경기도민이 출퇴근 교통난 해소를 위해 수년째 기다려 온 핵심 광역철도입니다. 특정 동네의 뒤늦은 추가역 요구 때문에 전 구간 개통이 연쇄 지연되고, 다수 도민이 매일 통행시간 손실을 떠안아서는 안 됩니다.',
+          '특정 지역의 편의를 위해 공정이 흔들리면 의왕·안양·성남과 수도권 서남부 연선 도민 전체가 개통 지연 피해를 고스란히 뒤집어씁니다. 개통 후에도 모든 통과 승객이 매일 감속·정차·가속에 따른 시간 손실(부(-)의 편익)을 영구적으로 부담해야 합니다.',
+          '수차례 지연 끝에 확정된 2029년 말 개통만 믿고 버텨 온 의왕·안양·성남 등 경기도민 전체가 한 지역의 무리한 민원으로 연쇄 피해를 입을 위기입니다. 소수 편의를 위해 다수 도민의 교통권과 시간을 희생시키는 불합리한 사업입니다.',
+          '월판선은 특정 동네 마을철도가 아니라 경기도 동서를 잇는 광역기간망입니다. 제10공구 공정 차질은 곧 월판선 전 노선 개통 지연으로 이어져 의왕·안양·성남 등 연선 도민 모두에게 막대한 사회적·경제적 피해를 전가합니다.',
+          '이미 오랜 교통 불편을 감내해 온 월판선 연선 도민들에게 추가역으로 인한 연쇄 개통 지연과 영구적 통행시간 증가는 가혹한 불이익입니다. 도민 다수의 공익이 특정 지역의 국지적 요구에 밀려서는 안 됩니다.'
+        ]
+      },
+      {
+        id: 'operation_interference',
+        titles: [
+          '운행 간섭 및 간선철도 속도 저하',
+          '급행·KTX-이음 배차 간섭과 표정속도 훼손',
+          '일반·급행·준고속열차 혼용 노선의 다이아 간섭',
+          '초단거리(1.1km) 정차에 따른 열차 운행 간섭',
+          '준고속 간선철도의 운행 효율 및 정시성 파괴'
+        ],
+        bodies: [
+          '월판선은 일반 전동차, 급행열차, 시속 250km급 KTX-이음이 선로를 공유하는 혼용 노선이며 평균 역간 거리는 3.6km입니다. 판교역 코앞 1.1km 지점에 정차역을 끼워 넣으면 일반열차 가·감속으로 뒤따르는 급행·KTX-이음의 배차 간격과 운행 다이아에 심각한 간섭이 발생합니다.',
+          '서판교~판교 구간(3.2km)은 이미 월판선 평균 역간 거리(3.6km)보다 짧은 정상 구간입니다. 여기에 판교역 1.1km 앞 초단거리 역을 추가하면 준고속 간선철도가 완행화되고, 선로 용량 제약과 급행·KTX-이음 운행 간섭으로 전 노선 정시성이 훼손됩니다.',
+          '일반·급행·KTX-이음이 함께 달리는 간선철도에서 판교역 불과 1.1km 앞에 역을 세우면 열차가 제 속도를 내기도 전에 멈춰야 합니다. 이로 인한 운행표(다이아) 간섭과 표정속도 저하는 수도권 동서 광역철도의 본래 취지를 정면으로 무너뜨립니다.',
+          '평균 역간 거리 3.6km 기준으로 설계된 노선에 1.1km 간격의 역을 추가하면 선로 용량 부족과 열차 운행 간섭이 불가피합니다. 급행열차와 KTX-이음의 신속성까지 떨어뜨리는 비효율적인 정차역 신설은 즉각 중단되어야 합니다.',
+          '판교역 바로 앞 1.1km에 중간역을 추가하면 일반전동차 정차 증가로 뒤따르는 급행·KTX-이음과의 배차 간격 확보가 어려워집니다. 국가 준고속 간선철도의 속도와 운행 효율을 저해하는 무리한 역 신설은 타당성이 없습니다.'
+        ]
+      },
+      {
+        id: 'regional_equity',
+        titles: [
+          '지역 형평성 훼손과 나쁜 선례',
+          '원칙 무너뜨리는 지역 형평성 침해',
+          '편법 수요 부풀리기로 인한 공정성·형평성 훼손',
+          '타 지역과의 형평성 붕괴 및 국가철도망 원칙 훼손',
+          '특혜성 편법 추진에 따른 지역 형평성 파괴'
+        ],
+        bodies: [
+          '같은 날 타당성 조사에서 도촌야탑역은 B/C 0.46으로 원칙에 따라 무산된 반면, 판교동역만 판교동과 무관한 여수지구·분당 재건축 2차 등 미확정 외부 수요를 억지로 편입하고 출입구를 승강기 1개로 축소해 추진하고 있습니다. 이는 지역 형평성과 철도 행정의 공정성을 정면 훼손하는 최악의 선례입니다.',
+          '2026년 8월 중간보고에서 B/C 0.84로 탈락하자 타 권역의 미확정 개발 물량까지 끌어모아 숫자를 맞춘 편법이 허용된다면, 원칙을 지켜 온 경기도 내 다른 모든 지역과의 형평성이 무너지고 전국 철도 현장에 유사 민원이 폭주할 것입니다.',
+          '도촌야탑역 등 경제성 미달 후보지가 원칙대로 탈락하는 상황에서, 판교동역에만 미확정 외부 수요 반영과 기형적 축소 설계라는 특혜성 기준을 적용하는 것은 명백한 지역 형평성 훼손입니다. 공정한 검증 원칙이 반드시 지켜져야 합니다.',
+          '객관적 타당성이 부족한 역을 외부 수요 영끌과 안전 축소 설계로 통과시키면 경기도 내 타 시·군 및 연선 주민들과의 형평성이 심각하게 깨집니다. 일관된 철도망 계획 원칙을 수호하기 위해 편법 추진은 단호히 배격되어야 합니다.',
+          '특정 지역이 떼를 쓰면 미확정 외부 물량을 끼워 넣어 역을 신설해 준다는 선례가 남으면 경기도와 국가 철도 정책의 신뢰 자체가 붕괴됩니다. 지역 형평성과 공정한 행정 원칙을 지키기 위해 판교동역 신설은 반려되어야 합니다.'
+        ]
+      },
+      {
+        id: 'lost_justification',
+        titles: [
+          '추가역 신설의 명분 상실',
+          '경기남부광역철도 반영·버스 10분 거리로 명분 완전 소멸',
+          '광역교통 대책 확정으로 명분 잃은 중복투자',
+          '혼잡 해소·교통 소외 명분 상실 및 혈세 낭비',
+          '대안 존재와 미래 교통망 반영으로 명분 없는 사업'
+        ],
+        bodies: [
+          '지난 12월 4일 제5차 국가철도망 구축계획(안)에 경기남부광역철도가 신규 반영되었고 성남역·대왕판교 복합환승센터(EX-HUB)도 추진 중이어서 판교역 혼잡 해소라는 명분은 완전히 사라졌습니다. 판교동에서 판교역까지는 버스로 10분(1.1km) 거리이므로 버스 증차로 충분하며, 1,465억 원 이상 혈세와 연 19.4억 원 운영비를 투입할 명분이 전혀 없습니다.',
+          '판교동 후보지는 판교역까지 불과 1.1km(버스 10분) 거리여서 버스 배차 개선만으로 즉시 해결됩니다. 더욱이 12월 4일 경기남부광역철도의 국가철도망(안) 반영과 복합환승센터 추진으로 광역 수요 분산 대책이 마련된 만큼, 판교동역 신설은 명분을 완전히 잃은 중복투자입니다.',
+          '유동인구가 적은 판교동 주택가에 역을 짓는다고 판교역 광역 환승 혼잡이 해소되지 않으며, 진짜 해법인 경기남부광역철도와 EX-HUB가 이미 추진 중입니다. 버스로 10분 거리인 구간에 수천억 혈세와 만성 적자를 떠안길 명분은 어디에도 없습니다.',
+          '제5차 국가철도망 구축계획(안)에 경기남부광역철도가 공식 반영되고 성남역·대왕판교 복합환승센터까지 더해지면서 판교동역 추진 명분은 소멸했습니다. 버스 10분 거리에 1,465억 원+ 건설비와 매년 19억 4천만 원의 적자 운영비를 쏟는 것은 명백한 재정 낭비입니다.',
+          '판교역까지 버스로 10분이면 닿는 1.1km 거리를 교통 소외지라 주장하며 추가역을 요구하는 것은 설득력이 없습니다. 경기남부광역철도 반영과 복합환승센터 구축으로 광역 교통 대책이 수립된 만큼, 명분 상실한 판교동역 중복투자는 즉시 중단되어야 합니다.'
+        ]
+      }
+    ];
+
+    const COUNCIL_EMAIL_CLOSINGS = [
+      '경기도의회 건설교통위원회와 의왕·안양·성남 도의원님께 간곡히 요청드립니다. 월판선 2029년 말 정상 개통과 경기도민 전체의 교통권을 지킬 수 있도록, 판교동역 추가 신설 반대 의견 전달과 국토부·국가철도공단 대상 적극적인 대응에 힘써 주시기를 부탁드립니다. 감사합니다.',
+      '부디 경기도의회 차원에서 12월 8일 국토부에 제출된 판교동역 추가 신설 요구의 문제점을 면밀히 살펴주시고, 의왕·안양·성남을 비롯한 월판선 연선 도민들의 개통 지연 피해를 막기 위해 단호히 대응해 주시기를 간절히 요청드립니다. 감사합니다.',
+      '특정 지역의 무리한 추가역 요구로 월판선 전체 공정과 도민 공익이 훼손되지 않도록, 경기도의회 건설교통위원회와 지역구 도의원님들의 책임 있는 관심과 국토부·철도공단 대상 공식 반대 건의를 강력히 촉구합니다. 감사합니다.',
+      '도민 다수의 편익과 공정한 철도망 원칙을 수호하는 데 경기도의회의 역할이 절실합니다. 월판선 본공사가 지연 없이 완공되어 2029년 말 정상 개통될 수 있도록 판교동역 신설 저지에 앞장서 주시기를 간곡히 부탁드립니다. 감사합니다.',
+      '의왕·안양·성남과 경기도 전역의 월판선 이용 예정 도민들이 더 이상 개통 지연과 운행 간섭으로 고통받지 않도록, 도의원님들께서 판교동역 추가 신설 반대 입장을 분명히 밝혀 주시고 적극 대응해 주시기를 요청드립니다. 감사합니다.'
+    ];
+
+    const councilEmailState = {
+      titleIdx: Math.floor(Math.random() * COUNCIL_EMAIL_TITLES.length),
+      introIdx: Math.floor(Math.random() * COUNCIL_EMAIL_INTROS.length),
+      closingIdx: Math.floor(Math.random() * COUNCIL_EMAIL_CLOSINGS.length),
+      formatIdx: Math.floor(Math.random() * 5),
+      sectionOrder: shuffleArray(COUNCIL_EMAIL_SECTIONS.map(s => s.id)),
+      sectionVariantMap: Object.fromEntries(COUNCIL_EMAIL_SECTIONS.map(s => [s.id, Math.floor(Math.random() * 5)]))
+    };
+
+    function renderCouncilEmailTitle() {
+      const input = document.getElementById('councilEmailTitleInput');
+      if (!input) return;
+      const baseTitle = COUNCIL_EMAIL_TITLES[councilEmailState.titleIdx % COUNCIL_EMAIL_TITLES.length];
+      const usePrefix = Math.random() < 0.5;
+      if (usePrefix) {
+        const prefix = COUNCIL_EMAIL_TITLE_PREFIXES[Math.floor(Math.random() * COUNCIL_EMAIL_TITLE_PREFIXES.length)];
+        input.value = `${prefix} ${baseTitle}`;
+      } else {
+        input.value = baseTitle;
+      }
+    }
+
+    function renderCouncilEmailBody() {
+      const textarea = document.getElementById('councilEmailBodyInput');
+      const countEl = document.getElementById('councilEmailCharCount');
+      if (!textarea) return;
+
+      const intro = COUNCIL_EMAIL_INTROS[councilEmailState.introIdx % COUNCIL_EMAIL_INTROS.length];
+      const closing = COUNCIL_EMAIL_CLOSINGS[councilEmailState.closingIdx % COUNCIL_EMAIL_CLOSINGS.length];
+      const sectionById = Object.fromEntries(COUNCIL_EMAIL_SECTIONS.map(s => [s.id, s]));
+
+      const formatters = [
+        (idx, t, b) => `${idx + 1}. ${t}\n- ${b}`,
+        (idx, t, b) => `[${idx + 1}] ${t}\n· ${b}`,
+        (idx, t, b) => `■ ${idx + 1}) ${t}\n${b}`,
+        (idx, t, b) => `▶ ${idx + 1}. ${t}\n- ${b}`,
+        (idx, t, b) => `(${idx + 1}) ${t}\n${b}`
+      ];
+      const fmt = formatters[councilEmailState.formatIdx % formatters.length];
+
+      const sectionsText = councilEmailState.sectionOrder.map((id, idx) => {
+        const sec = sectionById[id];
+        const vIdx = (councilEmailState.sectionVariantMap[id] ?? 0) % 5;
+        return fmt(idx, sec.titles[vIdx], sec.bodies[vIdx]);
+      }).join('\n\n');
+
+      const fullBody = `${intro}\n\n${sectionsText}\n\n${closing}`;
+      textarea.value = fullBody;
+      if (countEl) countEl.textContent = fullBody.length.toLocaleString();
+    }
+
+    function randomizeCouncilEmailBody() {
+      councilEmailState.introIdx = pickDifferentRandomIndex(COUNCIL_EMAIL_INTROS.length, councilEmailState.introIdx);
+      councilEmailState.closingIdx = pickDifferentRandomIndex(COUNCIL_EMAIL_CLOSINGS.length, councilEmailState.closingIdx);
+      councilEmailState.formatIdx = pickDifferentRandomIndex(5, councilEmailState.formatIdx);
+      councilEmailState.sectionOrder = shuffleArray(COUNCIL_EMAIL_SECTIONS.map(s => s.id));
+      COUNCIL_EMAIL_SECTIONS.forEach(s => {
+        councilEmailState.sectionVariantMap[s.id] = pickDifferentRandomIndex(5, councilEmailState.sectionVariantMap[s.id] ?? 0);
+      });
+      renderCouncilEmailBody();
+    }
+
+    function buildCouncilMailtoUrl(subject, body) {
+      const toList = COUNCIL_EMAIL_RECIPIENTS.join(',');
+      return `mailto:${toList}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       renderReasonsAccordion();
       renderPetitionCheckboxes();
       renderCandidateDetail();
       generatePetitionContent();
       renderShareText();
+
+      // 경기도의회 도의원 31명 이메일 민원 초기화 및 이벤트 연결
+      renderCouncilEmailTitle();
+      renderCouncilEmailBody();
+
+      const jumpToCouncilEmailBtn = document.getElementById('jumpToCouncilEmailBtn');
+      if (jumpToCouncilEmailBtn) {
+        jumpToCouncilEmailBtn.addEventListener('click', () => {
+          const target = document.getElementById('councilEmailSection');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      const councilEmailBodyInput = document.getElementById('councilEmailBodyInput');
+      if (councilEmailBodyInput) {
+        councilEmailBodyInput.addEventListener('input', () => {
+          const countEl = document.getElementById('councilEmailCharCount');
+          if (countEl) countEl.textContent = councilEmailBodyInput.value.length.toLocaleString();
+        });
+      }
+
+      const regenerateCouncilTitleBtn = document.getElementById('regenerateCouncilTitleBtn');
+      if (regenerateCouncilTitleBtn) {
+        regenerateCouncilTitleBtn.addEventListener('click', () => {
+          councilEmailState.titleIdx = pickDifferentRandomIndex(COUNCIL_EMAIL_TITLES.length, councilEmailState.titleIdx);
+          renderCouncilEmailTitle();
+          showToast('이메일 제목이 다른 문구로 변경되었습니다.');
+        });
+      }
+
+      const regenerateCouncilBodyBtn = document.getElementById('regenerateCouncilBodyBtn');
+      if (regenerateCouncilBodyBtn) {
+        regenerateCouncilBodyBtn.addEventListener('click', () => {
+          randomizeCouncilEmailBody();
+          showToast('이메일 본문 문구와 논점 순서가 랜덤 변경되었습니다.');
+        });
+      }
+
+      const copyCouncilTitleBtn = document.getElementById('copyCouncilTitleBtn');
+      if (copyCouncilTitleBtn) {
+        copyCouncilTitleBtn.addEventListener('click', () => {
+          const val = (document.getElementById('councilEmailTitleInput') || {}).value || '';
+          copyTextToClipboard(val, '이메일 제목이 복사되었습니다!', copyCouncilTitleBtn);
+        });
+      }
+
+      const copyCouncilBodyBtn = document.getElementById('copyCouncilBodyBtn');
+      if (copyCouncilBodyBtn) {
+        copyCouncilBodyBtn.addEventListener('click', () => {
+          const val = (document.getElementById('councilEmailBodyInput') || {}).value || '';
+          copyTextToClipboard(val, '이메일 본문이 복사되었습니다!', copyCouncilBodyBtn);
+        });
+      }
+
+      const copyCouncilRecipientsBtn = document.getElementById('copyCouncilRecipientsBtn');
+      if (copyCouncilRecipientsBtn) {
+        copyCouncilRecipientsBtn.addEventListener('click', () => {
+          copyTextToClipboard(
+            COUNCIL_EMAIL_RECIPIENTS.join(', '),
+            `도의원 수신인 ${COUNCIL_EMAIL_RECIPIENTS.length}명 이메일이 복사되었습니다!`,
+            copyCouncilRecipientsBtn
+          );
+        });
+      }
+
+      const copyCouncilAllBtn = document.getElementById('copyCouncilAllBtn');
+      if (copyCouncilAllBtn) {
+        copyCouncilAllBtn.addEventListener('click', () => {
+          const titleVal = (document.getElementById('councilEmailTitleInput') || {}).value || '';
+          const bodyVal = (document.getElementById('councilEmailBodyInput') || {}).value || '';
+          const combined = `[수신인 (${COUNCIL_EMAIL_RECIPIENTS.length}명)]\n${COUNCIL_EMAIL_RECIPIENTS.join(', ')}\n\n[제목]\n${titleVal}\n\n[본문]\n${bodyVal}`;
+          copyTextToClipboard(combined, '수신인·제목·본문이 모두 복사되었습니다!', copyCouncilAllBtn);
+        });
+      }
+
+      const sendCouncilEmailBtn = document.getElementById('sendCouncilEmailBtn');
+      if (sendCouncilEmailBtn) {
+        sendCouncilEmailBtn.addEventListener('click', () => {
+          const titleInput = document.getElementById('councilEmailTitleInput');
+          const bodyInput = document.getElementById('councilEmailBodyInput');
+          if (titleInput && !titleInput.value.trim()) renderCouncilEmailTitle();
+          if (bodyInput && !bodyInput.value.trim()) renderCouncilEmailBody();
+
+          const subject = titleInput ? titleInput.value.trim() : COUNCIL_EMAIL_TITLES[0];
+          const body = bodyInput ? bodyInput.value.trim() : '';
+
+          // 1) 동시 복사 (제목+본문)
+          const copyPayload = `[제목]\n${subject}\n\n[본문]\n${body}`;
+          copyTextToClipboard(
+            copyPayload,
+            '메일 앱에 자동입력되며 제목·본문이 동시 복사되었습니다!',
+            sendCouncilEmailBtn
+          );
+
+          // 2) 사용자 메일 앱 바로 실행 (수신인 31명 + 제목 + 본문 자동입력)
+          const mailtoUrl = buildCouncilMailtoUrl(subject, body);
+          const tempLink = document.createElement('a');
+          tempLink.href = mailtoUrl;
+          tempLink.style.display = 'none';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          setTimeout(() => {
+            if (tempLink.parentNode) tempLink.parentNode.removeChild(tempLink);
+          }, 200);
+        });
+      }
 
       // 앱 설치 안내 모달
       const installModal = document.getElementById('installGuideModal');
