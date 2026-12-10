@@ -791,7 +791,7 @@
               <span class="px-2 py-0.5 rounded-lg bg-rose-600 text-white font-black text-xs sm:text-sm shrink-0 mt-0.5">①</span>
               <div class="text-slate-900 font-bold leading-snug text-sm sm:text-base">
                 <strong>국토교통부 · 국가철도공단 공식 민원</strong><br />
-                <span class="text-slate-700 font-semibold">바로 아래에서 복사 후 민원마당·전자민원창구 접수</span>
+                <span class="text-slate-700 font-semibold">바로 아래에서 복사 후 국민신문고로 접수</span>
               </div>
             </div>
             <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 flex items-center justify-between gap-2.5">
@@ -841,7 +841,7 @@
                   2단계
                 </span>
                 <p class="flex-1 text-sm sm:text-base text-slate-900 font-bold leading-snug">
-                  맨 아래 <strong>[국토교통부]</strong> 또는 <strong>[국가철도공단]</strong> 버튼을 눌러 복사한 글을 붙여넣고 접수하세요.
+                  맨 아래 <strong>[국민신문고 민원신청]</strong> 버튼을 눌러 복사한 글을 붙여넣고, 처리기관을 <strong>국토교통부</strong> 또는 <strong>국가철도공단</strong>으로 지정해 접수하세요.
                 </p>
               </div>
             </div>
@@ -929,12 +929,6 @@
 
           <!-- 자동 완성된 민원 제목 & 본문 -->
           <div class="pt-3 border-t-2 border-slate-200 space-y-3">
-            <!-- 안심 마이크로카피 -->
-            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-emerald-900 leading-snug flex items-start gap-2">
-              <span class="shrink-0 text-base leading-none mt-0.5" aria-hidden="true">💡</span>
-              <span>안심하세요! 같은 글 복붙 처리를 막기 위해 주민마다 문구가 다르게 자동 생성됩니다. 원하시면 문구는 자유롭게 수정해 접수하실 수 있습니다.</span>
-            </div>
-
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                 <label for="petitionTitleInput" class="fluid-body font-black text-slate-900">민원 제목</label>
@@ -969,6 +963,12 @@
             <button type="button" id="copyAllPetitionBtn" class="fluid-cta-lg w-full py-4 px-4 rounded-2xl bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-black shadow-lg flex items-center justify-center gap-2 transition">
               <span>📋 민원 제목 + 본문 한 번에 복사하기</span>
             </button>
+
+            <!-- 안심 마이크로카피 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-emerald-900 leading-snug flex items-start gap-2">
+              <span class="shrink-0 text-base leading-none mt-0.5" aria-hidden="true">💡</span>
+              <span>안심하세요! 같은 글 복붙 처리를 막기 위해 주민마다 문구가 다르게 자동 생성됩니다. 원하시면 문구는 자유롭게 수정해 접수하실 수 있습니다.</span>
+            </div>
           </div>
         </div>
 
@@ -977,67 +977,24 @@
           <h3 class="fluid-subtitle font-black text-slate-900">
             🏛️ 복사하신 뒤 아래 버튼을 눌러 접수해 주세요
           </h3>
-          <p class="fluid-body text-slate-700">
-            접수된 민원은 법령에 따라 <strong>근무일 기준 7일 이내</strong>에 담당 부서(국토교통부 철도건설과·국가철도공단)에 배정 및 답변 처리됩니다 (<a href="https://www.kr.or.kr/faqboard/view.do?page=22&boardSeq=102638" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">국가철도공단 민원절차 안내</a>).
-          </p>
 
           <div class="space-y-3.5 pt-1">
             <!-- 통합 창구: 국민신문고 + 3단계 미니 커닝페이퍼 -->
             <div class="rounded-2xl overflow-hidden border-2 border-slate-900 shadow-sm bg-white">
-              <a href="https://www.epeople.go.kr/" target="_blank" rel="noopener noreferrer" data-external-browser="true" class="external-browser-link flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3.5 bg-slate-900 hover:bg-slate-800 text-white transition">
+              <a href="https://www.epeople.go.kr/nep/pttn/gnrlPttn/PttnRqstWrtnInfo.paid" target="_blank" rel="noopener noreferrer" data-external-browser="true" class="external-browser-link flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3.5 bg-slate-900 hover:bg-slate-800 text-white transition">
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs font-black text-emerald-300">통합 접수 창구</div>
+                  <div class="text-xs font-black text-rose-300">통합 접수 창구</div>
                   <div class="fluid-body font-extrabold mt-0.5">국민신문고 민원신청</div>
                   <div class="text-xs text-slate-300 mt-0.5">처리기관: 국토교통부 또는 국가철도공단 지정</div>
-                </div>
-                <span class="px-3.5 py-2 rounded-xl bg-emerald-600 text-sm font-black shrink-0">접속하기 ↗</span>
-              </a>
-              <div class="bg-emerald-50/70 px-3.5 py-2.5 border-t border-emerald-200 space-y-1.5">
-                <div class="text-xs font-black text-emerald-800">📌 접속 후 3단계 접수 가이드</div>
-                <ol class="space-y-1 text-xs sm:text-sm text-slate-800 font-semibold leading-snug">
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-black shrink-0 mt-0.5">1</span><span>메인 화면 <strong>[민원] ➔ [일반민원] ➔ [민원신청]</strong> 눌러 비회원 간편인증</span></li>
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-black shrink-0 mt-0.5">2</span><span><strong>신청서 작성</strong> 화면에 복사한 제목·본문 붙여넣고 <strong>[다음]</strong> 누르기</span></li>
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-black shrink-0 mt-0.5">3</span><span><strong>기관선택</strong>에서 <strong>‘국토교통부’</strong> 또는 <strong>‘국가철도공단’</strong> 선택 후 <strong>[신청]</strong></span></li>
-                </ol>
-              </div>
-            </div>
-
-            <!-- 1순위: 국토교통부 민원마당 + 3단계 미니 커닝페이퍼 -->
-            <div class="rounded-2xl overflow-hidden border-2 border-slate-900 shadow-sm bg-white">
-              <a href="https://eminwon.molit.go.kr/cmptReg.do" target="_blank" rel="noopener noreferrer" data-external-browser="true" class="external-browser-link flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3.5 bg-slate-900 hover:bg-slate-800 text-white transition">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-black text-rose-300">최종 승인권자</div>
-                  <div class="fluid-body font-extrabold mt-0.5">국토교통부 민원마당 바로가기</div>
-                  <div class="text-xs text-slate-300 mt-0.5">담당: 철도국 철도건설과 | 1599-0001</div>
                 </div>
                 <span class="px-3.5 py-2 rounded-xl bg-rose-600 text-sm font-black shrink-0">접속하기 ↗</span>
               </a>
               <div class="bg-rose-50/70 px-3.5 py-2.5 border-t border-rose-200 space-y-1.5">
                 <div class="text-xs font-black text-rose-800">📌 접속 후 3단계 접수 가이드</div>
                 <ol class="space-y-1 text-xs sm:text-sm text-slate-800 font-semibold leading-snug">
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black shrink-0 mt-0.5">1</span><span><strong>본인인증</strong> 진행 (비회원 가능 · 카카오/네이버/PASS 간편인증)</span></li>
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black shrink-0 mt-0.5">2</span><span>민원 <strong>제목·내용 칸에 복사한 글 붙여넣기</strong> 후 개인정보 동의 체크</span></li>
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black shrink-0 mt-0.5">3</span><span>처리기관 <strong>국토교통부</strong> 확인 후 맨 아래 <strong>[신청]</strong> 버튼 누르기</span></li>
-                </ol>
-              </div>
-            </div>
-
-            <!-- 2순위: 국가철도공단 전자민원창구 + 3단계 미니 커닝페이퍼 -->
-            <div class="rounded-2xl overflow-hidden border-2 border-slate-700 shadow-sm bg-white">
-              <a href="https://www.kr.or.kr/sub/info.do?m=09010102" target="_blank" rel="noopener noreferrer" data-external-browser="true" class="external-browser-link flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3.5 bg-slate-800 hover:bg-slate-700 text-white transition">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-black text-sky-300">타당성 검증기관</div>
-                  <div class="fluid-body font-extrabold mt-0.5">국가철도공단 전자민원창구</div>
-                  <div class="text-xs text-slate-300 mt-0.5">월판선 발주·시행 및 역 타당성 검토 기관</div>
-                </div>
-                <span class="px-3.5 py-2 rounded-xl bg-sky-600 text-sm font-black shrink-0">접속하기 ↗</span>
-              </a>
-              <div class="bg-sky-50/70 px-3.5 py-2.5 border-t border-sky-200 space-y-1.5">
-                <div class="text-xs font-black text-sky-900">📌 접속 후 3단계 접수 가이드</div>
-                <ol class="space-y-1 text-xs sm:text-sm text-slate-800 font-semibold leading-snug">
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[11px] font-black shrink-0 mt-0.5">1</span><span>화면 아래 민원창에서 <strong>개인정보 동의</strong> 후 <strong>비회원 간편인증</strong></span></li>
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[11px] font-black shrink-0 mt-0.5">2</span><span><strong>[1단계 신청서 작성]</strong>에 복사한 제목·본문 붙여넣고 <strong>[다음]</strong> 누르기</span></li>
-                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-sky-600 text-white text-[11px] font-black shrink-0 mt-0.5">3</span><span><strong>[2단계 기관선택]</strong>에서 <strong>국가철도공단</strong> 확인 후 <strong>[신청]</strong> 누르기</span></li>
+                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black shrink-0 mt-0.5">1</span><span><strong>본인인증(비회원 간편인증)</strong> 진행 후 민원신청 화면으로 이동</span></li>
+                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black shrink-0 mt-0.5">2</span><span><strong>신청서 작성</strong> 화면에 복사한 제목·본문 붙여넣고 <strong>[다음]</strong> 누르기</span></li>
+                  <li class="flex items-start gap-1.5"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black shrink-0 mt-0.5">3</span><span><strong>기관선택</strong>에서 <strong>‘국토교통부’</strong> 또는 <strong>‘국가철도공단’</strong> 선택 후 <strong>[신청]</strong></span></li>
                 </ol>
               </div>
             </div>
