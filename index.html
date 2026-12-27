@@ -226,7 +226,7 @@
       background-color: rgba(255, 255, 255, 0.92) !important;
       color: #3C1E1E !important;
     }
-    /* 반대 10가지 이유 카드 다크모드 대응 */
+    /* 반대 11가지 이유 카드 다크모드 대응 */
     html.dark-mode .reasons-highlight-amber {
       color: #fcd34d !important;
     }
@@ -408,6 +408,12 @@
       background-color: #0369a1 !important;
     }
   </style>
+<script>
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="min-h-screen bg-slate-100 selection:bg-rose-600 selection:text-white">
 
@@ -428,7 +434,7 @@
             서판교역 조기개통 수호
           </div>
           <div id="appBarViewTitle" class="text-xs sm:text-sm font-extrabold text-white leading-snug mt-0.5">
-            🚨 판교동역 반대 10가지 이유
+            🚨 판교동역 반대 11가지 이유
           </div>
         </div>
 
@@ -472,7 +478,7 @@
     <main id="appScrollMain" class="app-scroll-area px-1.5 sm:px-2.5 py-2.5 space-y-3">
 
       <!-- ========================================== -->
-      <!-- VIEW 1: 판교동역 반대 핵심 요약 & 10가지 이유 -->
+      <!-- VIEW 1: 판교동역 반대 핵심 요약 & 11가지 이유 -->
       <!-- ========================================== -->
       <section id="panel-reasons" class="tab-panel animate-view space-y-3">
 
@@ -521,7 +527,7 @@
 
         </article>
 
-        <!-- 1. 판교동역 반대 10가지 이유 (라이트/다크모드 자동 대응) -->
+        <!-- 1. 판교동역 반대 11가지 이유 (라이트/다크모드 자동 대응) -->
         <header id="reasonsSectionAnchor" class="reasons-section-card bg-white text-slate-900 p-3.5 sm:p-4 rounded-2xl shadow-md border-2 border-rose-500 space-y-3">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm sm:text-base font-extrabold bg-rose-600 text-white">
             <span>🚨 왜 판교동역 신설을 결사반대하나요?</span>
@@ -541,7 +547,7 @@
             </button>
           </div>
 
-          <!-- 반대 10가지 이유 목록 (라이트/다크모드 자동 대응) -->
+          <!-- 반대 11가지 이유 목록 (라이트/다크모드 자동 대응) -->
           <div id="reasonsAccordionList" class="space-y-2 fluid-body">
             <!-- JS로 렌더링 -->
           </div>
@@ -767,7 +773,7 @@
       </section>
 
       <!-- ========================================== -->
-      <!-- VIEW 3: 1분 민원작성 (현재 화면 구성에 맞춘 2단계 안내 & 10개 기본 전체선택) -->
+      <!-- VIEW 3: 1분 민원작성 (현재 화면 구성에 맞춘 2단계 안내 & 5개 기본 랜덤 선택) -->
       <!-- ========================================== -->
       <section id="panel-petition" class="tab-panel hidden animate-view space-y-3">
 
@@ -889,7 +895,7 @@
               </label>
               <div class="flex flex-wrap items-center gap-1">
                 <button type="button" id="selectAllPointsBtn" class="text-xs font-extrabold text-slate-800 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg border border-slate-300">
-                  10개 전체선택
+                  11개 전체선택
                 </button>
                 <button type="button" id="clearAllPointsBtn" class="text-xs font-extrabold text-slate-600 bg-white hover:bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-300">
                   전체해제
@@ -1101,7 +1107,7 @@
             📢 단톡방·이웃에게 안내문 공유하기
           </h2>
           <p class="fluid-body text-slate-700">
-            아래 버튼을 눌러 가족·이웃·단톡방에 서판교역 조기개통 오픈채팅방과 판교동역 반대 10가지 이유를 널리 알려주세요.
+            아래 버튼을 눌러 가족·이웃·단톡방에 서판교역 조기개통 오픈채팅방과 판교동역 반대 11가지 이유를 널리 알려주세요.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -1318,7 +1324,7 @@
     const SITE_URL = 'https://stop-mir-station.vercel.app/';
 
     // ====================================================
-    // 1. 판교동역을 반대하는 10가지 이유 (원문 문구 그대로 100% 보존)
+    // 1. 판교동역을 반대하는 11가지 이유 (원문 문구 그대로 100% 보존)
     // ====================================================
     const REASONS_DATA = [
       // 카테고리 1: 경제성·안전·적자 (1~3번)
@@ -1679,6 +1685,43 @@
         ],
         sourceTitle: '매일일보 (2026.10.30 성남시 사타 최종보고회·도촌야탑역 무산 및 판교동역 추진 보도)',
         sourceUrl: 'https://www.m-i.kr/news/articleView.html?idxno=2012645'
+      },
+      {
+        id: 'reason-11',
+        num: 11,
+        category: 'econ_safety',
+        badge: '반대 이유 11 · 장래 교통망 반영 기준 검증',
+        title: '서판교로 연결도로 기준 미충족에 따른 경제성 산정 부적절',
+        summary: '장래 교통망 반영 요건을 충족하지 못한 서판교로 연결도로를 전제로 금토지구 수요를 반영했다면, 이는 판교동역의 경제성을 부적절하게 산정한 것이다.',
+        toneLogical: [
+          '서판교로 연결도로는 설계 중이며 2027년 실시계획 인가 신청 예정으로 알려져 있습니다. 평가 당시 국가교통DB의 장래 교통망 반영 요건과 예외 적용 근거를 검증하고, 기준 미충족 시 해당 도로로 인한 금토지구 추가 수요를 제외해 B/C를 재산정해 주십시오.',
+          '향후 도로 개설 예정과 평가 당시 반영 요건 충족은 별개입니다. 서판교로 연결도로의 실시설계 승인 여부와 예외 적용 근거를 확인하고, 적정하지 않은 금토지구 추가 수요를 제외한 B/C를 검증해 주십시오.',
+          '국가교통DB는 도로사업의 실시설계 승인 이후를 반영 기준으로 삼습니다. 설계 중인 서판교로 연결도로를 반영했다면 예외 근거를 공개하고, 요건 미충족 시 해당 교통망과 추가 수요를 제외해 B/C를 재산정해 주십시오.',
+          '금토지구 개발계획이 반영 가능하더라도 서판교로 연결도로의 반영 요건은 별개입니다. 평가 당시 적용 기준과 예외 근거를 검증하고, 부적정한 교통망으로 인한 추가 수요·편익을 제외해 주십시오.',
+          '2027년 실시계획 인가 신청 예정인 서판교로 연결도로가 평가 당시 반영 요건을 충족했는지 확인해 주십시오. 기본 분석과 시나리오를 구분하고 예외 근거가 없다면 추가 수요를 제외하여 B/C를 재산정해야 합니다.'
+        ],
+        toneUrgent: [
+          '향후 도로 개설과 평가 당시 반영 요건은 별개입니다! 서판교로 연결도로의 반영 근거를 검증하고, 기준에 맞지 않는 금토지구 추가 수요를 제외해 주십시오!',
+          '설계 중인 서판교로 연결도로를 경제성 평가에 반영했다면 예외 적용 근거를 밝히십시오! 기준 미충족 수요로 시민 혈세를 낭비해서는 안 됩니다!',
+          '2027년 인가 신청 예정인 도로를 근거로 금토지구 수요를 반영했다면 기준 준수 여부를 검증하고, 부적정한 추가 수요는 반드시 제외해 주십시오!',
+          '서판교로 연결도로의 개설 예정만으로 장래 교통망 반영 요건이 충족되는 것은 아닙니다! 예외 근거를 검증하고 부적정한 추가 수요를 제외해 주십시오!',
+          '금토지구 개발과 서판교로 연결도로의 반영 요건은 따로 검증해야 합니다! 객관적 근거 없는 교통망과 추가 수요를 제외해 B/C를 다시 산정해 주십시오!'
+        ],
+        toneConcise: [
+          '평가 당시 서판교로 연결도로의 장래 교통망 반영 요건 및 실시설계 승인 여부 검증',
+          '실시설계 승인 이전 도로 반영 여부 및 예외 적용 근거 공개',
+          '기준 미충족 교통망 및 금토지구 추가 수요·편익 제외 후 B/C 재산정',
+          '금토지구 개발계획과 연결도로 반영 기준 개별 검증 및 시나리오 구분',
+          '도로 개설 예정과 평가 당시 반영 요건 구분 및 경제성 미확보 시 신설 요청 반려'
+        ],
+        details: [
+          '서판교로 연결도로는 2026년 7월 도시관리계획 변경 결정 이후 설계 중이며, 2027년 실시계획 인가 신청 예정으로 알려져 있어 경제성 평가 당시 실시설계 승인 여부를 확인해야 합니다.',
+          '국가교통DB는 도로사업의 실시설계 승인 이후를 반영 기준으로 삼습니다. 투자평가지침상 예외 적용 근거를 검증하고, 반영 요건 미충족 시 해당 교통망과 그에 따른 금토지구 추가 수요·편익을 제외하여 B/C를 재산정해야 합니다.'
+        ],
+        sourceTitle: '국가교통DB 장래연도 교통분석용 네트워크 구축 기준 (97쪽)',
+        sourceUrl: 'https://www.ktdb.go.kr/DATA/pblcte/20261020050440656.pdf#page=147',
+        secondarySourceTitle: '국토교통부 교통시설 투자평가지침 제8차 개정 (47쪽)',
+        secondarySourceUrl: 'https://www.law.go.kr/LSW/flDownload.do?flSeq=164151333#page=69'
       }
     ];
 
@@ -1716,7 +1759,7 @@
     };
 
     const VIEW_TITLES = {
-      reasons: '🚨 판교동역 반대 10가지 이유',
+      reasons: '🚨 판교동역 반대 11가지 이유',
       data: '📊 팩트체크 (버스 시간 & 역간거리)',
       petition: '✍️ 1분 민원 자동작성',
       share: '📢 카톡방 입장 & 찬성측 반박'
@@ -1889,7 +1932,7 @@
       if (!container) return;
 
       const accentColors = ['reason-title-0 text-amber-800', 'reason-title-1 text-rose-700', 'reason-title-2 text-sky-800'];
-      const circledNums = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+      const circledNums = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪'];
 
       container.innerHTML = REASONS_DATA.map((item, idx) => {
         const isOpen = state.openReasonIds.includes(item.id);
@@ -1919,6 +1962,7 @@
                 <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer" class="reason-source-link text-blue-600 hover:text-blue-700 underline font-bold">
                   📎 참고 출처: ${item.sourceTitle} ↗
                 </a>
+                ${item.secondarySourceUrl ? `<div class="mt-1"><a href="${item.secondarySourceUrl}" target="_blank" rel="noopener noreferrer" class="reason-source-link text-blue-600 hover:text-blue-700 underline font-bold">📎 참고 출처: ${item.secondarySourceTitle} ↗</a></div>` : ''}
               </div>
             </div>
           </div>
@@ -2256,17 +2300,17 @@
         molit: [
           '경기남부광역철도 제5차 철도망 반영으로 명분 상실한 판교동역 신설 반려 촉구',
           '서판교역 2030년 이후 장기 표류 및 혈세 1,465억 낭비하는 판교동역 신설 반대',
-          '2026.10 성남시 사타의 미확정 외부 수요 편입·승강기 1개 부실설계 판교동역 불승인 요청',
+          '2026.10 성남시 사타의 미확정 외부 수요 편입·부실설계 판교동역 불승인 요청',
           '판교역까지 버스로 10분(1.1km) 거리 내 중복투자 판교동역 공식 건의 즉각 반려 요청',
           '국가철도망 원칙 훼손 및 만성 적자 유발하는 월판선 판교동역 추가 신설 불승인 및 원안 개통 촉구',
           '기본 B/C 0.84 탈락 후 여수지구·분당재건축 수요 영끌한 판교동역 타당성 불인정 요청',
           '기착공 제10공구 설계변경으로 월판선 2029년 말 개통 지연 초래하는 판교동역 신설 반대',
           '월판선 평균 역간거리(3.6km) 원칙 훼손 및 급행·KTX-이음 운행 간섭 부르는 판교동역 반려 촉구',
           '도촌야탑역(B/C 0.46) 무산과의 형평성 훼손 및 나쁜 선례 남기는 판교동역 신설 불승인 요청',
-          '비상 피난 취약 승강기 1개 부실 설계 및 연 19.4억 만성 적자 유발 판교동역 즉각 반려 촉구'
+          '비상 피난 취약 설계 및 연 19.4억 만성 적자 유발 판교동역 즉각 반려 촉구'
         ],
         kr: [
-          '2026.10 성남시 판교동역 사타의 미확정 외부 수요 편입 및 승강기 1개 부실설계 불인정 촉구',
+          '2026.10 성남시 판교동역 사타의 미확정 외부 수요 편입 및 부실설계 불인정 촉구',
           '경기남부광역철도 제5차 철도망 반영으로 중복투자 된 월판선 판교동역 추가 신설 반대',
           '이미 2029년 말~2030년으로 지연된 본공사를 추가 표류시키는 판교동역 사타 반려 요청',
           '월곶~판교선 평균 역간거리 원칙 수호 및 판교역 1.1km(버스 10분) 앞 판교동역 추가 설치 불가 확정 요청',
@@ -2282,7 +2326,7 @@
           '여수지구·분당재건축 미확정 수요 억지 반영 및 혈세 낭비 판교동역 국토부 건의 즉각 철회 촉구',
           '서판교역 개통 늦추고 매년 19.4억 만성 적자 부르는 판교동역 강행 즉각 중단 요청',
           '버스로 판교역까지 10분 거리인 판교동 추가역 혈세 투입 중단 및 버스 노선 개선 대책 전환 촉구',
-          '경제성 부풀리기·승강기 1개 부실 설계 판교동역 건의 철회 및 지방재정 수호 요청',
+          '경제성 부풀리기·부실 설계 판교동역 건의 철회 및 지방재정 수호 요청',
           '도촌야탑역(B/C 0.46) 무산과 형평성 어긋나는 판교동역 편법 추진 즉각 백지화 요구',
           '성남역·대왕판교 복합환승센터 및 경기남부광역철도 추진과 충돌하는 판교동역 중복투자 철회 촉구',
           '유동인구 저조한 미르공원 일대 만성 적자역 신설 중단 및 성남 시민 혈세 보호 요청',
@@ -2313,7 +2357,7 @@
           '인천·시흥·광명·안양·의왕~판교·강릉 통과 승객 시간 손실 축소 여부 정밀 시뮬레이션 검증 요청',
           '판교역 코앞 1.1km 정차 추가로 선로 용량 및 급행 배차 간격 저해하는 판교동역 불인정 촉구',
           '기착공 제10공구 매몰비용·저진동 특수공법 비용 누락 없는 B/C 엄정 재산정 및 반려 요청',
-          '승강기 1개 부실 설계 및 안전·피난 기준 미달 판교동역 추가 정거장 설치 불가 확정 촉구',
+          '부실 설계 및 안전·피난 기준 미달 판교동역 추가 정거장 설치 불가 확정 촉구',
           '월판선 전 구간 2029년 말 적기 개통 수호를 위한 성남시 판교동역 사타 반려 요청'
         ],
         seongnam: [
@@ -2333,7 +2377,19 @@
       const prefixPool = state.userGroup === 'line' ? linePrefixesByAgency : prefixesByAgency;
       const prefixList = prefixPool[state.agency] || prefixPool.molit;
       const titlePool = state.userGroup === 'line' ? lineTitlesByAgency : titlesByAgency;
-      const titleList = titlePool[state.agency] || titlePool.molit;
+      const roadTitles = [
+        '장래 교통망 반영 기준 미충족에 따른 판교동역 경제성 산정 적정성 검증 요청',
+        '서판교로 연결도로의 장래 교통망 반영 기준 준수 여부 및 판교동역 B/C 검증 요청',
+        '판교동역 경제성 평가 당시 서판교로 연결도로 반영 요건 검증 촉구',
+        '국가교통DB 기준에 따른 서판교로 연결도로 및 금토지구 추가 수요 산정 적정성 검증 요청',
+        '실시설계 승인 이전 도로의 장래 교통망 반영 근거 공개 및 판교동역 B/C 재산정 요청',
+        '장래 교통망 반영 요건 미충족 수요 제외 및 판교동역 신설 타당성 재검증 촉구',
+        '서판교로 연결도로 반영 예외 적용 근거와 판교동역 경제성 산정 적정성 검증 요청',
+        '금토지구 개발수요 및 서판교로 연결도로 반영 기준 개별 검증 요청',
+        '판교동역 사전타당성 조사 기준일의 장래 교통망 반영 요건 검증 촉구',
+        '기준 미충족 교통망 및 추가 수요 제외 후 판교동역 경제성 재산정 요청'
+      ];
+      const titleList = state.selectedPoints.includes('reason-11') ? roadTitles : (titlePool[state.agency] || titlePool.molit);
       const baseTitle = titleList[state.variationIndex % titleList.length];
       const usePrefix = Math.random() < 0.5;
       const chosenTitle = usePrefix
@@ -2538,6 +2594,9 @@
 
       const count = tone === 'concise' ? 2 : (Math.random() < 0.5 ? 3 : 4);
       const picked = shuffleArray(builtQuestions).slice(0, count);
+      if (state.selectedPoints.includes('reason-11')) {
+        picked.unshift('서판교로 연결도로의 평가 당시 반영 요건·예외 근거 및 기본 분석·시나리오 구분을 공개하고, 기준 미충족 추가 수요를 제외한 B/C를 제시해 주십시오.');
+      }
       const OFFICIAL_Q_HEADERS = [
         '[공식 답변 요청 사항]',
         '아래 사항 답변 요청드립니다.',
@@ -2566,9 +2625,39 @@
       const matchedReasons = REASONS_DATA.filter(r => state.selectedPoints.includes(r.id));
 
       if (matchedReasons.length === 0) {
-        const emptyGuide = `[안내] 포함할 반대 이유를 1개 이상 선택해 주세요. [10개 전체선택] 버튼을 누르시면 모든 반대 이유가 자동으로 포함됩니다.`;
+        const emptyGuide = `[안내] 포함할 반대 이유를 1개 이상 선택해 주세요. [11개 전체선택] 버튼을 누르시면 모든 반대 이유가 자동으로 포함됩니다.`;
         if (bodyInput) bodyInput.value = emptyGuide;
         if (charCountLabel) charCountLabel.textContent = '0';
+        return;
+      }
+
+      // 신규 사유만 선택한 경우 관련 없는 기존 공통 질의 대신 집중 민원 작성
+      if (matchedReasons.length === 1 && matchedReasons[0].id === 'reason-11') {
+        const reason = matchedReasons[0];
+        const toneKey = {logical: 'toneLogical', urgent: 'toneUrgent', concise: 'toneConcise'}[state.tone] || 'toneLogical';
+        const intro = {
+          seopangyo: '서판교역의 적기 개통을 바라는 서판교 주민입니다.',
+          pangyo: '공정하고 합리적인 철도 투자를 바라는 성남 시민입니다.',
+          line: '월곶~판교선의 적기 개통을 바라는 연선 이용 예정자입니다.',
+          commuter: '판교테크노밸리로 출퇴근하는 직장인입니다.'
+        }[state.userGroup];
+        const agency = {molit: '국토교통부', kr: '국가철도공단', seongnam: '성남시청'}[state.agency];
+        const closing = state.agency === 'seongnam'
+          ? '기준에 미달하는 수요·편익을 제외해 B/C를 재산정하고, 경제성이 확보되지 않으면 신설 건의를 철회해 주십시오.'
+          : '기준에 미달하는 수요·편익을 제외해 B/C를 재산정하고, 경제성이 확보되지 않으면 신설 요청을 반려해 주십시오.';
+        const focusedBody = `안녕하십니까. ${intro}
+
+${agency}에 판교동역(가칭 미르공원역) 경제성 평가 당시 장래 교통망 반영 요건 검증을 요청드립니다.
+
+${pickReasonText(reason, toneKey)}
+
+[공식 답변 요청 사항]
+1. 연결도로 반영 여부, 평가 당시 실시설계 승인 및 예외 적용 근거
+2. 기본 분석·시나리오 구분 및 요건 미충족 추가 수요를 제외한 B/C
+
+${closing}`;
+        if (bodyInput) bodyInput.value = focusedBody;
+        if (charCountLabel) charCountLabel.textContent = focusedBody.length.toLocaleString();
         return;
       }
 
@@ -2886,7 +2975,7 @@
     }
 
     // ====================================================
-    // 5. 단톡방·카페 공유 문구 생성 (오픈채팅방 주소 & 10가지 이유 원문 포함)
+    // 5. 단톡방·카페 공유 문구 생성 (오픈채팅방 주소 & 11가지 이유 원문 포함)
     // ====================================================
     function renderShareText() {
       const output = document.getElementById('shareTextOutput');
@@ -2904,7 +2993,7 @@
         output.value = `[비상·최신] 성남시 판교동역 국토부 공식 요청 완료! 철도공단 6개월 검증 전 서판교역 조기개통을 지켜주세요!🚨\n\n💬 서판교역 조기개통 카카오톡 오픈채팅방 바로 입장하기:\n👉 ${OPEN_CHAT_URL}\n(위 링크를 누르시면 오픈채팅방으로 바로 입장됩니다. 여기서 함께 서판교역 조기개통에 힘써주세요!)\n\n1️⃣ 10.30 최종보고회 경제성 부풀리기 (직접 역세권 외 여수지구·분당 재건축 미확정 시나리오 억지 편입)\n2️⃣ 안전 희생 부실설계 (승강기 1개 축소·정상 출입구 반영 시 2,000억+ 폭증으로 B/C 붕괴)\n3️⃣ 저조한 이용수요에 따른 만성적인 운영 적자(연 19.4억+) 혈세 보전\n4️⃣ 이미 2029년 말~2030년으로 지연된 월판선 본공사의 2030년 이후 장기 표류 및 1,465억+ 혈세 낭비\n5️⃣ 12.4 제5차 국가철도망 공식 반영된 경기남부광역철도·복합환승센터 외면한 중복투자\n6️⃣ 버스로 판교역까지 10분(1.1km) 거리임에도 추진하는 불필요한 중복투자\n7️⃣ 경기남부광역철도·EX-HUB 확정으로 판교역 혼잡 해소 명분 완전 소멸\n8️⃣ 판교역 1.1km 앞 정차로 월판선 전체 이용객 통행시간 손실 전가\n9️⃣ 특정 지역의 요구가 국가철도사업의 공익성보다 우선할 수 없음\n🔟 도촌야탑역(B/C 0.46) 무산과 달리 편법 허용 시 국가철도망 원칙 붕괴 및 나쁜 선례\n\n👇 지금 바로 1분 반대 민원 작성·동참하기:\n👉 ${SITE_URL}`;
       } else {
         const tenReasonsFull = REASONS_DATA.map(r => `${r.num}. ${r.title}\n• ${r.summary}`).join('\n\n');
-        output.value = `[공지/민원동참] 서판교역 조기개통 수호 및 월판선 '판교동역' 신설에 반대하는 10가지 이유\n\n안녕하세요, 주민 여러분.\n우리 주민들이 함께 모여 서판교역 조기개통에 힘을 모으는 카카오톡 오픈채팅방이 운영 중입니다. 아래 링크를 눌러 바로 입장해 주시고 함께 서판교역 조기개통에 힘써주시기 바랍니다.\n\n💬 서판교역 조기개통 오픈채팅방 바로가기: ${OPEN_CHAT_URL}\n\n[월판선 '판교동역' 신설에 반대하는 10가지 이유]\n${tenReasonsFull}\n\n[1분 민원 작성 및 접수 안내]\n1) 서판교역 조기개통 수호 · 1분 민원 작성 사이트: ${SITE_URL}\n2) 국민신문고: https://www.epeople.go.kr/`;
+        output.value = `[공지/민원동참] 서판교역 조기개통 수호 및 월판선 '판교동역' 신설에 반대하는 11가지 이유\n\n안녕하세요, 주민 여러분.\n우리 주민들이 함께 모여 서판교역 조기개통에 힘을 모으는 카카오톡 오픈채팅방이 운영 중입니다. 아래 링크를 눌러 바로 입장해 주시고 함께 서판교역 조기개통에 힘써주시기 바랍니다.\n\n💬 서판교역 조기개통 오픈채팅방 바로가기: ${OPEN_CHAT_URL}\n\n[월판선 '판교동역' 신설에 반대하는 11가지 이유]\n${tenReasonsFull}\n\n[1분 민원 작성 및 접수 안내]\n1) 서판교역 조기개통 수호 · 1분 민원 작성 사이트: ${SITE_URL}\n2) 국민신문고: https://www.epeople.go.kr/`;
       }
     }
 
@@ -3350,7 +3439,7 @@
           state.selectedPoints = REASONS_DATA.map(r => r.id);
           renderPetitionCheckboxes();
           generatePetitionContent();
-          showToast('10가지 반대 이유가 모두 선택되었습니다.');
+          showToast('11가지 반대 이유가 모두 선택되었습니다.');
         });
       }
 
